@@ -4,6 +4,11 @@ import { Webhook } from "svix";
 import { NonRetriableError } from "inngest";
 import { deleteUser, insertUser, updateUser } from "@/features/users/db/users";
 import { insertUserNotificationSettings } from "@/features/users/db/userNotificationSettings";
+import {
+  deleteOrganization,
+  insertOrganization,
+  updateOrganization,
+} from "@/features/organizations/db/organizations";
 function verifyWebhook({
   raw,
   headers,
@@ -33,7 +38,7 @@ export const clerkCreateUser = inngest.createFunction(
     const userId = await step.run("create-user", async () => {
       const userData = event.data.data;
       const email = userData.email_addresses.find(
-        (email:any) => email.id === userData.primary_email_address_id,
+        (email: any) => email.id === userData.primary_email_address_id,
       );
       if (email == null) {
         throw new NonRetriableError("No primary email address found");
@@ -74,7 +79,7 @@ export const clerkUpdateUser = inngest.createFunction(
     await step.run("update-user", async () => {
       const userData = event.data.data;
       const email = userData.email_addresses.find(
-        (email:any) => email.id === userData.primary_address_id,
+        (email: any) => email.id === userData.primary_address_id,
       );
 
       if (email == null) {
@@ -115,6 +120,90 @@ export const clerkDeleteUser = inngest.createFunction(
         throw new NonRetriableError("No id found");
       }
       await deleteUser(id);
+    });
+  },
+);
+
+export const clerkCreateOrganization = inngest.createFunction(
+  {
+    id: "clerk/create-db-organization",
+    name: "Clerk - Create DB Organization",
+    triggers: { event: "clerk/organization.created" },
+  },
+
+  async ({ event, step }) => {
+    await step.run("verify-webhook", async () => {
+      try {
+        verifyWebhook(event.data as any);
+      } catch (err) {
+        console.error("Webhook verification failed:", err);
+        throw new NonRetriableError("Invalid webhook");
+      }
+    });
+    await step.run("create-organization", async () => {
+      const orgData = event.data.data;
+
+      await insertOrganization({
+        id: orgData.id,
+        name: orgData.name,
+        imageUrl: orgData.image_url,
+        createdAt: new Date(orgData.created_at),
+        updatedAt: new Date(orgData.updated_at),
+      });
+    });
+  },
+);
+
+export const clerkUpdateOrganization = inngest.createFunction(
+  {
+    id: "clerk/update-db-organization",
+    name: "Clerk - Update DB Organization",
+    triggers: { event: "clerk/organization.updated" },
+  },
+
+  async ({ event, step }) => {
+    await step.run("verify-webhook", async () => {
+      try {
+        verifyWebhook(event.data as any);
+      } catch {
+        throw new NonRetriableError("Invalid webhook");
+      }
+    });
+
+    await step.run("update-organization", async () => {
+      const orgData = event.data.data;
+
+      await updateOrganization(orgData.id, {
+        name: orgData.name,
+        imageUrl: orgData.image_url,
+        updatedAt: new Date(orgData.updated_at),
+      });
+    });
+  },
+);
+
+export const clerkDeleteOrganization = inngest.createFunction(
+  {
+    id: "clerk/delete-db-organization",
+    name: "Clerk - Delete DB Organization",
+    triggers: { event: "clerk/organization.deleted" },
+  },
+  async ({ event, step }) => {
+    await step.run("verify-webhook", async () => {
+      try {
+        verifyWebhook(event.data as any);
+      } catch {
+        throw new NonRetriableError("Invalid webhook");
+      }
+    });
+
+    await step.run("delete-organization", async () => {
+      const { id } = event.data.data;
+
+      if (id == null) {
+        throw new NonRetriableError("No id found");
+      }
+      await deleteOrganization(id);
     });
   },
 );
