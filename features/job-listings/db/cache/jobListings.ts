@@ -1,5 +1,5 @@
 import { getGlobalTag, getIdTag, getOrganizationTag } from "@/lib/dataCache";
-import { revalidateTag } from "next/cache";
+import { revalidateTag, updateTag } from "next/cache";
 
 export function getJobListingGlobalTag() {
   return getGlobalTag("jobListings");
