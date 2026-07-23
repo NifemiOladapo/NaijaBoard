@@ -48,12 +48,14 @@ function SheetOverlay({
 function SheetContent({
   className,
   children,
+  hideCloseButton=false,
   side = "right",
   showCloseButton = true,
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Content> & {
   side?: "top" | "right" | "bottom" | "left"
   showCloseButton?: boolean
+  hideCloseButton? : boolean
 }) {
   return (
     <SheetPortal>
@@ -68,7 +70,7 @@ function SheetContent({
         {...props}
       >
         {children}
-        {showCloseButton && (
+        {!hideCloseButton && (
           <SheetPrimitive.Close data-slot="sheet-close" asChild>
             <Button
               variant="ghost"

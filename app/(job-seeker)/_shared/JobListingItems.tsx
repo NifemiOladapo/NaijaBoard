@@ -26,6 +26,7 @@ import { JobListingBadges } from "@/features/job-listings/components/JobListingB
 import z from "zod";
 import { cacheTag } from "next/cache";
 import { getJobListingGlobalTag } from "@/features/job-listings/db/cache/jobListings";
+import { getOrganizationIdTag } from "@/features/organizations/db/cache/organizations";
 
 type Props = {
   searchParams: Promise<Record<string, string | string[]>>;
@@ -223,7 +224,7 @@ async function getJobListings(
     );
   }
 
-  return db.query.JobListingTable.findMany({
+  const data = await db.query.JobListingTable.findMany({
     where: or(
       jobListingId
         ? and(
@@ -236,6 +237,7 @@ async function getJobListings(
     with: {
       organization: {
         columns: {
+          id: true,
           name: true,
           imageUrl: true,
         },
@@ -243,4 +245,8 @@ async function getJobListings(
     },
     orderBy: [desc(JobListingTable.isFeatured), desc(JobListingTable.postedAt)],
   });
+  data.forEach((listing) => {
+    cacheTag(getOrganizationIdTag(listing.organization.id));
+  });
+  return data;
 }
