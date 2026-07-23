@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import "@mdxeditor/editor/style.css"
+import "@mdxeditor/editor/style.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ClerkProvider } from "@/services/clerk/components/ClerkProvider";
 import { Toaster } from "sonner";
@@ -31,9 +31,10 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col ">
+      <body className="min-h-full flex flex-col font-sans">
         <ClerkProvider>
-          <TooltipProvider>{children}
+          <TooltipProvider>
+            {children}
 
             <Toaster />
           </TooltipProvider>
