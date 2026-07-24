@@ -5,6 +5,7 @@ import "@mdxeditor/editor/style.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ClerkProvider } from "@/services/clerk/components/ClerkProvider";
 import { Toaster } from "sonner";
+import { UploadThingSSR } from "@/services/uploadthing/components/UploadThingSSR";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,6 +38,7 @@ export default function RootLayout({
             {children}
 
             <Toaster />
+            <UploadThingSSR />
           </TooltipProvider>
         </ClerkProvider>
       </body>
