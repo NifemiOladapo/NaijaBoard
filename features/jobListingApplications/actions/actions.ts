@@ -45,10 +45,10 @@ export async function createJobListingApplication(
     ...data,
   });
 
-  //   await inngest.send({
-  //     name: "app/jobListingApplication.created",
-  //     data: { jobListingId, userId },
-  //   });
+    await inngest.send({
+      name: "app/jobListingApplication.created",
+      data: { jobListingId, userId },
+    });
 
   return {
     error: false,

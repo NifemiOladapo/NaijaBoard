@@ -40,10 +40,10 @@ export const customFileRouter = {
         await uploadthing.deleteFiles(resumeFileKey);
       }
 
-      // await inngest.send({
-      //   name: "app/resume.uploaded",
-      //   user: { id: userId },
-      // } as any);
+      await inngest.send({
+        name: "app/resume.uploaded",
+        user: { id: userId },
+      } as any);
 
       return { message: "Resume uploaded successfully" };
     }),

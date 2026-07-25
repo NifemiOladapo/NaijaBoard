@@ -34,7 +34,7 @@ export default function InternalMarkdownEditor({
     <MDXEditor
       {...props}
       ref={ref}
-      className={cn(markdownClassNames, isDarkMode && "dark-theme prose-invert", className)}
+      className={cn(markdownClassNames, isDarkMode && "dark-theme", className)}
       suppressHtmlProcessing
       plugins={[
         headingsPlugin(),
@@ -45,14 +45,15 @@ export default function InternalMarkdownEditor({
         tablePlugin(),
         toolbarPlugin({
           toolbarContents: () => {
-            return(
-            <>
-              <BlockTypeSelect />
-              <BoldItalicUnderlineToggles />
-              <ListsToggle />
-              <InsertThematicBreak />
-              <InsertTable />
-            </>)
+            return (
+              <>
+                <BlockTypeSelect />
+                <BoldItalicUnderlineToggles />
+                <ListsToggle />
+                <InsertThematicBreak />
+                <InsertTable />
+              </>
+            );
           },
         }),
       ]}

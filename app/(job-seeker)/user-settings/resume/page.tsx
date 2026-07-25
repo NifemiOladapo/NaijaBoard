@@ -32,7 +32,9 @@ export default function UserResumePage() {
           <ResumeDetails />
         </Suspense>
       </Card>
-      {/* <Suspense><AISummaryCard /></Suspense> */}
+      <Suspense>
+        <AISummaryCard />
+      </Suspense>
     </div>
   );
 }
