@@ -1,10 +1,10 @@
-import { cn } from "@/lib/utils"
-import { MDXRemote, MDXRemoteProps } from "next-mdx-remote/rsc"
-import { markdownClassNames } from "./_MarkdownEditor"
-import remarkGfm from "remark-gfm"
+import { cn } from "@/lib/utils";
+import { MDXRemote, MDXRemoteProps } from "next-mdx-remote/rsc";
+import { markdownClassNames } from "./_MarkdownEditor";
+import remarkGfm from "remark-gfm";
 
 export function MarkdownRenderer({
-  className,
+  className="prose-sm",
   options,
   ...props
 }: MDXRemoteProps & { className?: string }) {
@@ -23,5 +23,5 @@ export function MarkdownRenderer({
         }}
       />
     </div>
-  )
+  );
 }
