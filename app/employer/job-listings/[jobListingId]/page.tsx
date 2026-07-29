@@ -9,8 +9,9 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { Separator } from "@/components/ui/separator";
 import { db } from "@/drizzle/db";
-import { JobListingStatus, JobListingTable } from "@/drizzle/schema";
+import { JobListingApplicationTable, JobListingStatus, JobListingTable } from "@/drizzle/schema";
 import {
   deleteJobListing,
   toggleJobListingFeatured,
@@ -24,6 +25,10 @@ import {
   hasReachedMaxPublishedJobListings,
 } from "@/features/job-listings/lib/planfeatureHelpers";
 import { getNextJobListingStatus } from "@/features/job-listings/lib/utils";
+import { ApplicationTable } from "@/features/jobListingApplications/components/ApplicationTable";
+import { getJobListingApplicationJobListingTag } from "@/features/jobListingApplications/db/cache/jobListingApplications";
+import { getUserResumeIdTag } from "@/features/users/db/cache/userResumes";
+import { getUserIdTag } from "@/features/users/db/cache/users";
 import { getCurrentOrganization } from "@/services/clerk/lib/getCurrentAuth";
 import { hasOrgUserPermission } from "@/services/clerk/lib/orgUserPermissions";
 import { and, eq } from "drizzle-orm";
@@ -38,7 +43,7 @@ import {
 import { cacheTag } from "next/cache";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ReactNode } from "react";
+import { ReactNode, Suspense } from "react";
 
 export default async function JobListingPage({
   params,
@@ -93,7 +98,6 @@ export default async function JobListingPage({
               requireAreYouSure
               action={deleteJobListing.bind(null, jobListing.id)}
               variant={"destructive"}
-              
             >
               <Trash2Icon className="size-4" />
               Delete
@@ -111,6 +115,14 @@ export default async function JobListingPage({
         }
         dialogTitle="Description"
       />
+
+      <Separator />
+      <div className="space-y-6">
+        <h2 className="text-xl font-semibold">Applications</h2>
+        {/* <Suspense fallback={<SkeletonApplicationTable />}> */}
+          <Applications jobListingId={jobListingId} />
+        {/* </Suspense> */}
+      </div>
     </div>
   );
 }
@@ -277,4 +289,76 @@ function featuredToggleButtonText(isFeatured: boolean) {
       Feature
     </>
   );
+}
+
+async function Applications({ jobListingId }: { jobListingId: string }) {
+  const applications = await getJobListingApplications(jobListingId)
+
+  return (
+    <ApplicationTable
+      applications={applications.map(a => ({
+        ...a,
+        user: {
+          ...a.user,
+          resume: a.user.resume
+            ? {
+                ...a.user.resume,
+                markdownSummary: a.user.resume.aiSummary ? (
+                  <MarkdownRenderer source={a.user.resume.aiSummary} />
+                ) : null,
+              }
+            : null,
+        },
+        coverLetterMarkdown: a.coverLetter ? (
+          <MarkdownRenderer source={a.coverLetter} />
+        ) : null,
+      }))}
+      canUpdateRating={await hasOrgUserPermission(
+        "org:job_listing_applications:applicant_change_rating"
+      )}
+      canUpdateStage={await hasOrgUserPermission(
+        "org:job_listing_applications:applicant_change_stage"
+      )}
+    />
+  )
+}
+
+async function getJobListingApplications(jobListingId: string) {
+  "use cache"
+  cacheTag(getJobListingApplicationJobListingTag(jobListingId))
+
+  const data = await db.query.JobListingApplicationTable.findMany({
+    where: eq(JobListingApplicationTable.jobListingId, jobListingId),
+    columns: {
+      coverLetter: true,
+      createdAt: true,
+      stage: true,
+      rating: true,
+      jobListingId: true,
+    },
+    with: {
+      user: {
+        columns: {
+          id: true,
+          name: true,
+          imageUrl: true,
+        },
+        with: {
+          resume: {
+            columns: {
+              resumeFileUrl: true,
+              aiSummary: true,
+            },
+          },
+        },
+      },
+    },
+  })
+
+  data.forEach(({ user }) => {
+    cacheTag(getUserIdTag(user.id))
+    cacheTag(getUserResumeIdTag(user.id))
+  })
+
+  return data
 }
