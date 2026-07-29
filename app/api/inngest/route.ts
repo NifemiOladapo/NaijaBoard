@@ -7,6 +7,10 @@ import {
   clerkUpdateOrganization,
   clerkUpdateUser,
 } from "@/services/inngest/functions/clerk";
+import {
+  prepareDailyUserJobListingNotifications,
+  sendDailyUserJobListingEmail,
+} from "@/services/inngest/functions/email";
 import { rankApplication } from "@/services/inngest/functions/jobListingAppliation";
 import { createAiSummaryOfUploadedResume } from "@/services/inngest/functions/resume";
 import { serve } from "inngest/next";
@@ -22,5 +26,7 @@ export const { GET, POST, PUT } = serve({
     clerkDeleteOrganization,
     createAiSummaryOfUploadedResume,
     rankApplication,
+    prepareDailyUserJobListingNotifications,
+    sendDailyUserJobListingEmail,
   ],
 });
