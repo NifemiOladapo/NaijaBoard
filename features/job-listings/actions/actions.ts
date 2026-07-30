@@ -18,7 +18,7 @@ import {
 } from "../db/cache/jobListings";
 import { cacheTag, revalidatePath } from "next/cache";
 import { db } from "@/drizzle/db";
-import { and, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { JobListingTable } from "@/drizzle/schema";
 import { hasOrgUserPermission } from "@/services/clerk/lib/orgUserPermissions";
 import { getNextJobListingStatus } from "../lib/utils";
@@ -110,7 +110,17 @@ export async function deleteJobListing(id: string) {
     return error;
   }
   await deleteJobListingDb(id);
-  redirect("/employer");
+
+  const res = await db.query.JobListingTable.findFirst({
+    where: eq(JobListingTable.organizationId, orgId),
+    orderBy: desc(JobListingTable.createdAt),
+    columns: { id: true },
+  });
+  if (res == null) {
+    redirect("/employer/job-listings/new");
+  } else {
+    redirect(`/employer/job-listings/${res.id}`);
+  }
 }
 
 export async function toggleJobListingStatus(id: string) {

@@ -11,6 +11,8 @@ export default async function EmployerHomePage() {
   if (orgId == null) return null;
 
   const jobListing = await getMostRecentJobListing(orgId);
+  console.log("this is the id:", jobListing?.id);
+
   if (jobListing == null) {
     redirect("/employer/job-listings/new");
   } else {
@@ -19,8 +21,8 @@ export default async function EmployerHomePage() {
 }
 
 async function getMostRecentJobListing(orgId: string) {
-  "use cache";
-  cacheTag(getJobListingOrganizationTag(orgId));
+  // "use cache";
+  // cacheTag(getJobListingOrganizationTag(orgId));
   return db.query.JobListingTable.findFirst({
     where: eq(JobListingTable.organizationId, orgId),
     orderBy: desc(JobListingTable.createdAt),

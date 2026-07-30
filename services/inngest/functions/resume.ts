@@ -25,7 +25,7 @@ export const createAiSummaryOfUploadedResume = inngest.createFunction(
     },
   },
 
-  async ({ step, event }) => {
+  async ({ step, event }:any) => {
     const { id: userId } = event.user;
 
     const userResume = await step.run("get-user-resume", async () => {

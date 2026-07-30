@@ -20,7 +20,7 @@ export function revalidateJobListingCache({
   id: string;
   organizationId: string;
 }) {
-  revalidateTag(getJobListingGlobalTag(), "max");
-  revalidateTag(getJobListingOrganizationTag(organizationId), "max");
-  revalidateTag(getJobListingIdTag(id), "max");
+  updateTag(getJobListingGlobalTag());
+  updateTag(getJobListingOrganizationTag(organizationId));
+  updateTag(getJobListingIdTag(id));
 }
