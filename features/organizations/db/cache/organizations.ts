@@ -1,5 +1,5 @@
 import { getGlobalTag, getIdTag } from "@/lib/dataCache";
-import { updateTag } from "next/cache";
+import { revalidateTag } from "next/cache";
 
 export function getOrganizationGlobalTag() {
   return getGlobalTag("organizations");
@@ -10,6 +10,6 @@ export function getOrganizationIdTag(id: string) {
 }
 
 export function revalidateOrganizationCache(id: string) {
-  updateTag(getOrganizationGlobalTag());
-  updateTag(getOrganizationIdTag(id));
+  revalidateTag(getOrganizationGlobalTag(), "max");
+  revalidateTag(getOrganizationIdTag(id), "max");
 }

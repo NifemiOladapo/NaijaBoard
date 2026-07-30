@@ -11,7 +11,11 @@ import {
 } from "@/components/ui/popover";
 import { Separator } from "@/components/ui/separator";
 import { db } from "@/drizzle/db";
-import { JobListingApplicationTable, JobListingStatus, JobListingTable } from "@/drizzle/schema";
+import {
+  JobListingApplicationTable,
+  JobListingStatus,
+  JobListingTable,
+} from "@/drizzle/schema";
 import {
   deleteJobListing,
   toggleJobListingFeatured,
@@ -25,7 +29,10 @@ import {
   hasReachedMaxPublishedJobListings,
 } from "@/features/job-listings/lib/planfeatureHelpers";
 import { getNextJobListingStatus } from "@/features/job-listings/lib/utils";
-import { ApplicationTable } from "@/features/jobListingApplications/components/ApplicationTable";
+import {
+  ApplicationTable,
+  SkeletonApplicationTable,
+} from "@/features/jobListingApplications/components/ApplicationTable";
 import { getJobListingApplicationJobListingTag } from "@/features/jobListingApplications/db/cache/jobListingApplications";
 import { getUserResumeIdTag } from "@/features/users/db/cache/userResumes";
 import { getUserIdTag } from "@/features/users/db/cache/users";
@@ -119,9 +126,9 @@ export default async function JobListingPage({
       <Separator />
       <div className="space-y-6">
         <h2 className="text-xl font-semibold">Applications</h2>
-        {/* <Suspense fallback={<SkeletonApplicationTable />}> */}
+        <Suspense fallback={<SkeletonApplicationTable />}>
           <Applications jobListingId={jobListingId} />
-        {/* </Suspense> */}
+        </Suspense>
       </div>
     </div>
   );
@@ -292,11 +299,11 @@ function featuredToggleButtonText(isFeatured: boolean) {
 }
 
 async function Applications({ jobListingId }: { jobListingId: string }) {
-  const applications = await getJobListingApplications(jobListingId)
+  const applications = await getJobListingApplications(jobListingId);
 
   return (
     <ApplicationTable
-      applications={applications.map(a => ({
+      applications={applications.map((a) => ({
         ...a,
         user: {
           ...a.user,
@@ -314,18 +321,18 @@ async function Applications({ jobListingId }: { jobListingId: string }) {
         ) : null,
       }))}
       canUpdateRating={await hasOrgUserPermission(
-        "org:job_listing_applications:applicant_change_rating"
+        "org:job_listing_applications:applicant_change_rating",
       )}
       canUpdateStage={await hasOrgUserPermission(
-        "org:job_listing_applications:applicant_change_stage"
+        "org:job_listing_applications:applicant_change_stage",
       )}
     />
-  )
+  );
 }
 
 async function getJobListingApplications(jobListingId: string) {
-  "use cache"
-  cacheTag(getJobListingApplicationJobListingTag(jobListingId))
+  "use cache";
+  cacheTag(getJobListingApplicationJobListingTag(jobListingId));
 
   const data = await db.query.JobListingApplicationTable.findMany({
     where: eq(JobListingApplicationTable.jobListingId, jobListingId),
@@ -353,12 +360,12 @@ async function getJobListingApplications(jobListingId: string) {
         },
       },
     },
-  })
+  });
 
   data.forEach(({ user }) => {
-    cacheTag(getUserIdTag(user.id))
-    cacheTag(getUserResumeIdTag(user.id))
-  })
+    cacheTag(getUserIdTag(user.id));
+    cacheTag(getUserResumeIdTag(user.id));
+  });
 
-  return data
+  return data;
 }

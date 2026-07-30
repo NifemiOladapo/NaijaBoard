@@ -30,7 +30,7 @@ export const { GET, POST, PUT } = serve({
     clerkDeleteOrgMembership,
     createAiSummaryOfUploadedResume,
     rankApplication,
-    prepareDailyUserJobListingNotifications,
-    sendDailyUserJobListingEmail,
+    // prepareDailyUserJobListingNotifications,
+    // sendDailyUserJobListingEmail,
   ],
 });

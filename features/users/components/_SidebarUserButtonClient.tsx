@@ -51,11 +51,11 @@ const SidebarUserButtonClient = ({ user }: { user: User }) => {
                     <UserIcon className="mr-2" />
                     Profile
                 </DropdownMenuItem>
-                <DropdownMenuItem asChild>
+                {/* <DropdownMenuItem asChild>
                     <Link href={"/user-settings/notifications"}>
                         <SettingsIcon className="mr-1" /> Settings
                     </Link>
-                </DropdownMenuItem>
+                </DropdownMenuItem> */}
                 <DropdownMenuSeparator />
                 <SignOutButton>
                     <DropdownMenuItem >

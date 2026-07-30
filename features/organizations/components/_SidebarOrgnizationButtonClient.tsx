@@ -68,7 +68,7 @@ export function SidebarOrganizationButtonClient({
           <Building2Icon className="mr-2" />
           Manage organization
         </DropdownMenuItem>
-        <DropdownMenuItem asChild>
+        {/* <DropdownMenuItem asChild>
           <Link href={"/employer/user-settings"}>
             <UserRoundCogIcon className="mr-1" /> User Settings
           </Link>
@@ -77,7 +77,7 @@ export function SidebarOrganizationButtonClient({
           <Link href={"/employer/pricing"}>
             <CreditCardIcon className="mr-1" /> Change Plan
           </Link>
-        </DropdownMenuItem>
+        </DropdownMenuItem> */}
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
           <Link href={"/organizations/select"}>

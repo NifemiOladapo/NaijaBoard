@@ -4,7 +4,7 @@ import { markdownClassNames } from "./_MarkdownEditor";
 import remarkGfm from "remark-gfm";
 
 export function MarkdownRenderer({
-  className="prose-sm",
+  className = "prose-sm",
   options,
   ...props
 }: MDXRemoteProps & { className?: string }) {
