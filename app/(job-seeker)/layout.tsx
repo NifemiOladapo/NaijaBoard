@@ -25,11 +25,11 @@ export default function JobSeekerLayout({
             className="mt-auto"
             items={[
               { href: "/", icon: <ClipboardListIcon />, label: "Job Board" },
-              {
-                href: "/ai-search",
-                icon: <BrainCircuitIcon />,
-                label: "AI Search",
-              },
+              // {
+              //   href: "/ai-search",
+              //   icon: <BrainCircuitIcon />,
+              //   label: "AI Search",
+              // },
               {
                 href: "/employer",
                 icon: <LayoutDashboard />,
