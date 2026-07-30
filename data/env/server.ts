@@ -20,7 +20,7 @@ export const env = createEnv({
       const { DB_HOST, DB_USER, DB_PASSWORD, DB_NAME, DB_PORT, ...rest } = val;
       return {
         ...rest,
-        DATABASE_URL: `postgresql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}`,
+        DATABASE_URL: `postgresql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}?sslmode=require&channel_binding=require`,
       };
     });
   },
