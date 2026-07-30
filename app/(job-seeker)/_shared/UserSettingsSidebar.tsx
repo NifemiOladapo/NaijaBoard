@@ -5,11 +5,11 @@ export function UserSettingsSidebar() {
   return (
     <SidebarNavMenuGroup
       items={[
-        {
-          href: "/user-settings/notifications",
-          icon: <BellIcon />,
-          label: "Notifications",
-        },
+        // {
+        //   href: "/user-settings/notifications",
+        //   icon: <BellIcon />,
+        //   label: "Notifications",
+        // },
         {
           href: "/user-settings/resume",
           icon: <FileUserIcon />,
