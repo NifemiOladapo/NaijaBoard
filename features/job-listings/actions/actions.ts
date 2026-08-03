@@ -50,13 +50,23 @@ export async function createJobListing(
       message: "There was an error creating your job listing",
     };
   }
-  const jobListing = await insertJobListing({
-    ...data,
-    organizationId: orgId,
-    status: "draft",
-  });
+  try {
+    const jobListing = await insertJobListing({
+      ...data,
+      organizationId: orgId,
+      status: "draft",
+    });
 
-  redirect(`/employer/job-listings/${jobListing.id}`);
+    redirect(`/employer/job-listings/${jobListing.id}`);
+  } catch (error) {
+    return {
+      error: true,
+      message:
+        error instanceof Error
+          ? error.message
+          : "There was an error creating your job listing",
+    };
+  }
 }
 
 export async function updateJobListing(
