@@ -17,7 +17,7 @@ import {
 } from "@/drizzle/schema";
 import { convertSearchParamsToString } from "@/lib/convertSearchParamsToString";
 import { cn } from "@/lib/utils";
-import { and, desc, eq, like, or, SQL } from "drizzle-orm";
+import { and, desc, eq, ilike, or, SQL } from "drizzle-orm";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -188,7 +188,7 @@ async function getJobListings(
 
   if (searchParams.title) {
     whereConditions.push(
-      like(JobListingTable.title, `%${searchParams.title}%`),
+      ilike(JobListingTable.title, `%${searchParams.title}%`),
     );
   }
 
@@ -199,7 +199,7 @@ async function getJobListings(
   }
 
   if (searchParams.city) {
-    whereConditions.push(like(JobListingTable.city, `%${searchParams.city}%`));
+    whereConditions.push(ilike(JobListingTable.city, `%${searchParams.city}%`));
   }
 
   if (searchParams.state) {
