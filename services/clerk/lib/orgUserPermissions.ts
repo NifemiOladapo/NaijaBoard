@@ -10,6 +10,7 @@ type UserPermission =
 
 export async function hasOrgUserPermission(permission: UserPermission) {
   // const { has } = await auth();
+  
   // return has({ permission });
   return true;
 }
