@@ -1,5 +1,5 @@
 import { getGlobalTag, getIdTag } from "@/lib/dataCache";
-import { updateTag } from "next/cache";
+import { revalidateTag, updateTag } from "next/cache";
 
 export function getUserNotificationSettingsGlobalTag() {
   return getGlobalTag("userNotificationSettings");
@@ -10,6 +10,6 @@ export function getUserNotificationSettingsIdTag(userId: string) {
 }
 
 export function revalidateUserNotificationSettingsCache(userId: string) {
-  updateTag(getUserNotificationSettingsGlobalTag());
-  updateTag(getUserNotificationSettingsIdTag(userId));
+  revalidateTag(getUserNotificationSettingsGlobalTag(), "max");
+  revalidateTag(getUserNotificationSettingsIdTag(userId), "max");
 }

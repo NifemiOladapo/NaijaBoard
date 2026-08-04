@@ -11,7 +11,6 @@ import {
   updateJobListing as updateJobListingDb,
   deleteJobListing as deleteJobListingDb,
 } from "../db/jobListings";
-import { redirect } from "next/navigation";
 import {
   getJobListingGlobalTag,
   getJobListingIdTag,
@@ -27,6 +26,7 @@ import {
   hasReachedMaxPublishedJobListings,
 } from "../lib/planfeatureHelpers";
 import { getMatchingJobListings } from "@/services/inngest/ai/getMatchingJobListings";
+import { redirect } from "next/navigation";
 
 export async function createJobListing(
   unsafeData: z.infer<typeof jobListingSchema>,
@@ -50,23 +50,19 @@ export async function createJobListing(
       message: "There was an error creating your job listing",
     };
   }
-  try {
-    const jobListing = await insertJobListing({
-      ...data,
-      organizationId: orgId,
-      status: "draft",
-    });
-
-    redirect(`/employer/job-listings/${jobListing.id}`);
-  } catch (error) {
+  const jobListing = await insertJobListing({
+    ...data,
+    organizationId: orgId,
+    status: "draft",
+  });
+  if (!jobListing.id) {
     return {
       error: true,
-      message:
-        error instanceof Error
-          ? error.message
-          : "There was an error creating your job listing",
+      message: "Could not create job listing. try again",
     };
   }
+
+  redirect(`/employer/job-listings/${jobListing.id}`);
 }
 
 export async function updateJobListing(

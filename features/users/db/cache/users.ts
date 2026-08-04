@@ -1,5 +1,5 @@
 import { getGlobalTag, getIdTag } from "@/lib/dataCache";
-import { updateTag } from "next/cache";
+import { revalidateTag, updateTag } from "next/cache";
 
 export function getUserGlobalTag() {
   return getGlobalTag("users");
@@ -10,6 +10,6 @@ export function getUserIdTag(id: string) {
 }
 
 export function revalidateUserCache(id: string) {
-  updateTag(getUserGlobalTag());
-  updateTag(getUserIdTag(id));
+  revalidateTag(getUserGlobalTag(), "max");
+  revalidateTag(getUserIdTag(id), "max");
 }
