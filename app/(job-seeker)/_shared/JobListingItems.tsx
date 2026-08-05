@@ -27,6 +27,7 @@ import z from "zod";
 import { cacheTag } from "next/cache";
 import { getJobListingGlobalTag } from "@/features/job-listings/db/cache/jobListings";
 import { getOrganizationIdTag } from "@/features/organizations/db/cache/organizations";
+import { LoadingSpinner } from "@/components/LoadingSpinner";
 
 type Props = {
   searchParams: Promise<Record<string, string | string[]>>;
@@ -49,7 +50,13 @@ const searchParamsSchema = z.object({
 
 export function JobListingItems(props: Props) {
   return (
-    <Suspense>
+    <Suspense
+      fallback={
+        <div className="w-full h-[95dvh] flex items-center justify-center">
+          <LoadingSpinner />
+        </div>
+      }
+    >
       <SuspendedComponent {...props} />
     </Suspense>
   );
@@ -223,7 +230,7 @@ async function getJobListings(
       or(...searchParams.jobIds.map((jobId) => eq(JobListingTable.id, jobId))),
     );
   }
-
+  // await new Promise((res) => setTimeout(res, 10000));
   const data = await db.query.JobListingTable.findMany({
     where: or(
       jobListingId
@@ -248,6 +255,6 @@ async function getJobListings(
   data.forEach((listing) => {
     cacheTag(getOrganizationIdTag(listing.organization.id));
   });
-  console.log(data)
+  console.log(data);
   return data;
 }
