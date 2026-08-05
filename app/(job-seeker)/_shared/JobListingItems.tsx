@@ -248,5 +248,6 @@ async function getJobListings(
   data.forEach((listing) => {
     cacheTag(getOrganizationIdTag(listing.organization.id));
   });
+  console.log(data)
   return data;
 }
