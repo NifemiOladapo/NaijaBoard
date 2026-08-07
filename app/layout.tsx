@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "NaijaBoard",
   description:
-    "FInd the latest jobs in Nigeria. NaijaBoard connects job seekers with top compoanies across tech,finance,healtcare and more. Apply today.",
+    "Find the latest jobs in Nigeria. NaijaBoard connects job seekers with top companies across tech,finance,healtcare and more. Apply today.",
 };
 
 export default function RootLayout({
