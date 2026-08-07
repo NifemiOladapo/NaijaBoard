@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%">
+  <!-- Midnight Slate Background -->
+  <rect width="64" height="64" rx="16" fill="#0B0F17"/>
+  
+  <!-- Outer Subtle Glow Ring -->
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="#1E293B" stroke-width="2" fill="none"/>
+  
+  <!-- Briefcase Frame -->
+  <rect x="18" y="26" width="28" height="20" rx="5" fill="#1E293B" stroke="#008751" stroke-width="2.5"/>
+  
+  <!-- Handle & Detail -->
+  <path d="M26 26 V21 C26 19, 38 19, 38 21 V26" stroke="#008751" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M28 36 H36" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+</svg>
