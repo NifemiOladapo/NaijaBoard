@@ -76,7 +76,7 @@ export default async function JobListingPage({
             <JobListingBadges jobListing={jobListing} />
           </div>
         </div>
-        <div className="flex items-center gap-2 empty:mt-4">
+        <div className="flex items-center gap-2 empty:mt-4 flex-wrap">
           <AsyncIf
             condition={() =>
               hasOrgUserPermission("org:job_listings:job_listings_update")
